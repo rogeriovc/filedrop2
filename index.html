@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FileDrop</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 7C3 5.9 3.9 5 5 5H10L12 7H19C20.1 7 21 7.9 21 9V17C21 18.1 20.1 19 19 19H5C3.9 19 3 18.1 3 17V7Z" fill="white" fill-opacity="0.9"/>
+        <path d="M3 10H21" stroke="white" stroke-opacity="0.3" stroke-width="1"/>
+      </svg>
+    </div>
+    <div>
+      <div class="logo-text">FileDrop</div>
+      <div class="logo-sub">Manipulação de arquivos local</div>
+    </div>
+  </div>
+  <span class="badge"> 100% local &amp; privado</span>
+</header>
+
+<nav class="nav">
+  <ul class="nav-list">
+    <li><button class="nav-btn active" data-tab="img-to-pdf">Imagens 
+      <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M400-280v-400l200 200-200 200Z"/></svg>
+       PDF</button></li>
+    <li><button class="nav-btn" data-tab="text-to-pdf">Texto 
+      <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M400-280v-400l200 200-200 200Z"/></svg>
+      PDF</button></li>
+    <li><button class="nav-btn" data-tab="merge-pdf">Juntar PDFs</button></li>
+    <li><button class="nav-btn" data-tab="convert-image">Converter Imagem</button></li>
+    <li><button class="nav-btn" data-tab="compress-image">Comprimir Imagem</button></li>
+    <li><button class="nav-btn" data-tab="compress-pdf">Comprimir PDF</button></li>
+    <li><button class="nav-btn" data-tab="convert-document">DOC ↔ PDF</button></li>
+  </ul>
+</nav>
+
+<main class="main">
+
+  <!-- 1. Imagens → PDF -->
+  <section id="img-to-pdf" class="section active">
+    <div class="section-header">
+      <div class="section-tag">Ferramenta 01</div>
+      <h1 class="section-title">Imagens para PDF</h1>
+      <p class="section-desc">Envie uma ou várias imagens e receba um PDF com uma imagem por página.</p>
+    </div>
+    <div class="card">
+      <div class="drop-zone" id="dz-img-pdf">
+        <input type="file" accept=".jpg,.jpeg,.png,.webp,.bmp,.gif" multiple id="input-img-pdf" />
+        <p class="drop-label">Arraste imagens ou clique para selecionar</p>
+        <p class="drop-hint">JPG · PNG · WEBP · BMP · GIF — múltiplos arquivos</p>
+      </div>
+      <div class="file-list" id="list-img-pdf"></div>
+    </div>
+    <div class="card">
+      <button class="btn btn-primary btn-full" id="btn-img-pdf">
+        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/>
+        </svg> Gerar PDF
+      </button>
+      <div class="progress-wrap" id="prog-img-pdf">
+        <div class="progress-label"><span>Processando...</span></div>
+        <div class="progress-bar-bg"><div class="progress-bar"></div></div>
+      </div>
+      <div class="alert" id="alert-img-pdf"><span class="alert-text"></span></div>
+      <a class="download-btn" id="dl-img-pdf">Baixar PDF gerado</a>
+    </div>
+  </section>
+
+  <!-- 2. Texto → PDF -->
+  <section id="text-to-pdf" class="section">
+    <div class="section-header">
+      <div class="section-tag">Ferramenta 02</div>
+      <h1 class="section-title">Texto para PDF</h1>
+      <p class="section-desc">Cole ou digite seu texto e baixe um PDF formatado.</p>
+    </div>
+    <div class="card">
+      <div class="form-group">
+        <label>Título do documento</label>
+        <input type="text" id="pdf-title" placeholder="Ex: Relatório de Outubro" />
+      </div>
+      <div class="form-group">
+        <label>Conteúdo</label>
+        <textarea id="pdf-text" placeholder="Cole ou digite seu texto aqui..."></textarea>
+      </div>
+    </div>
+    <div class="card">
+      <button class="btn btn-primary btn-full" id="btn-text-pdf">
+       <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/>
+      </svg> 
+        Gerar PDF</button>
+      <div class="progress-wrap" id="prog-text-pdf">
+        <div class="progress-label"><span>Processando...</span></div>
+        <div class="progress-bar-bg"><div class="progress-bar"></div></div>
+      </div>
+      <div class="alert" id="alert-text-pdf"><span class="alert-text"></span></div>
+      <a class="download-btn" id="dl-text-pdf">Baixar PDF</a>
+    </div>
+  </section>
+
+  <!-- 3. Juntar PDFs -->
+  <section id="merge-pdf" class="section">
+    <div class="section-header">
+      <div class="section-tag">Ferramenta 03</div>
+      <h1 class="section-title">Juntar PDFs</h1>
+      <p class="section-desc">Envie múltiplos PDFs na ordem desejada e receba um único documento.</p>
+    </div>
+    <div class="card">
+      <div class="drop-zone" id="dz-merge">
+        <input type="file" accept=".pdf" multiple id="input-merge" />
+        <p class="drop-label">Arraste os PDFs ou clique para selecionar</p>
+        <p class="drop-hint">Apenas arquivos PDF — a ordem importa!</p>
+      </div>
+      <div class="file-list" id="list-merge"></div>
+    </div>
+    <div class="card">
+      <button class="btn btn-primary btn-full" id="btn-merge">
+        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M120-120v-240h80v160h160v80H120Zm480 0v-80h160v-160h80v240H600ZM287-327l-57-56 57-57H80v-80h207l-57-57 57-56 153 153-153 153Zm386 0L520-480l153-153 57 56-57 57h207v80H673l57 57-57 56ZM120-600v-240h240v80H200v160h-80Zm640 0v-160H600v-80h240v240h-80Z"/>
+        </svg>
+        Mesclar PDFs</button>
+      <div class="progress-wrap" id="prog-merge">
+        <div class="progress-label"><span>Mesclando...</span></div>
+        <div class="progress-bar-bg"><div class="progress-bar"></div></div>
+      </div>
+      <div class="alert" id="alert-merge"><span class="alert-text"></span></div>
+      <a class="download-btn" id="dl-merge">⬇ Baixar PDF mesclado</a>
+    </div>
+  </section>
+
+  <!-- 4. Converter imagem -->
+  <section id="convert-image" class="section">
+    <div class="section-header">
+      <div class="section-tag">Ferramenta 04</div>
+      <h1 class="section-title">Converter Imagem</h1>
+      <p class="section-desc">Converta imagens entre JPG, PNG, WEBP, BMP e GIF.</p>
+    </div>
+    <div class="card">
+      <div class="drop-zone" id="dz-convert">
+        <input type="file" accept=".jpg,.jpeg,.png,.webp,.bmp,.gif" id="input-convert" />
+        <p class="drop-label">Arraste a imagem ou clique para selecionar</p>
+        <p class="drop-hint">JPG · PNG · WEBP · BMP · GIF</p>
+      </div>
+      <div class="file-list" id="list-convert"></div>
+    </div>
+    <div class="card">
+      <div class="form-group">
+        <label>Formato de destino</label>
+        <div class="format-grid">
+          <button class="format-btn" data-format="jpg">JPG</button>
+          <button class="format-btn selected" data-format="png">PNG</button>
+          <button class="format-btn" data-format="webp">WEBP</button>
+          <button class="format-btn" data-format="bmp">BMP</button>
+          <button class="format-btn" data-format="gif">GIF</button>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-full" id="btn-convert">
+        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M360-200h240l-79-103-58 69-39-52-64 86ZM320-80q-33 0-56.5-23.5T240-160v-320q0-33 23.5-56.5T320-560h320q33 0 56.5 23.5T720-480v320q0 33-23.5 56.5T640-80H320Zm0-80h320v-320H320v320ZM140-640q38-109 131.5-174.5T480-880q82 0 155.5 35T760-746v-134h80v240H600v-80h76q-39-39-90-59.5T480-800q-81 0-149.5 43T227-640h-87Zm180 480v-320 320Z"/>
+        </svg>
+        Converter</button>
+      <div class="progress-wrap" id="prog-convert">
+        <div class="progress-label"><span>Convertendo...</span></div>
+        <div class="progress-bar-bg"><div class="progress-bar"></div></div>
+      </div>
+      <div class="alert" id="alert-convert"><span class="alert-text"></span></div>
+      <a class="download-btn" id="dl-convert">Baixar imagem convertida</a>
+    </div>
+  </section>
+
+  <!-- 5. Comprimir imagem -->
+  <section id="compress-image" class="section">
+    <div class="section-header">
+      <div class="section-tag">Ferramenta 05</div>
+      <h1 class="section-title">Comprimir Imagem</h1>
+      <p class="section-desc">Reduza o tamanho da imagem para atender limites de upload.</p>
+    </div>
+    <div class="card">
+      <div class="drop-zone" id="dz-compress-img">
+        <input type="file" accept=".jpg,.jpeg,.png,.webp,.bmp,.gif" id="input-compress-img" />
+        <p class="drop-label">Arraste a imagem ou clique para selecionar</p>
+        <p class="drop-hint">JPG · PNG · WEBP · BMP · GIF</p>
+      </div>
+      <div class="file-list" id="list-compress-img"></div>
+    </div>
+    <div class="card">
+      <div class="form-group">
+        <label>Nível de compressão</label>
+        <div class="compression-levels">
+          <button class="level-btn" data-level="light">
+            <span class="level-name">Leve</span>
+            <span class="level-desc">Qualidade alta</span>
+          </button>
+          <button class="level-btn selected" data-level="medium">
+            <span class="level-name">Médio</span>
+            <span class="level-desc">Equilíbrio ideal</span>
+          </button>
+          <button class="level-btn" data-level="strong">
+            <span class="level-name">Forte</span>
+            <span class="level-desc">Menor tamanho</span>
+          </button>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-full" id="btn-compress-img">
+        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M160-400v-80h640v80H160Zm0-120v-80h640v80H160ZM440-80v-128l-64 64-56-56 160-160 160 160-56 56-64-62v126h-80Zm40-560L320-800l56-56 64 64v-128h80v128l64-64 56 56-160 160Z"/>
+        </svg>
+        Comprimir</button>
+      <div class="progress-wrap" id="prog-compress-img">
+        <div class="progress-label"><span>Comprimindo...</span></div>
+        <div class="progress-bar-bg"><div class="progress-bar"></div></div>
+      </div>
+      <div class="alert" id="alert-compress-img"><span class="alert-text"></span></div>
+      <a class="download-btn" id="dl-compress-img">⬇ Baixar imagem comprimida</a>
+      <div class="stats-row" id="stats-compress-img" style="display:none">
+        <div class="stat-box"><div class="stat-value" id="ci-orig">—</div><div class="stat-label">Original</div></div>
+        <div class="stat-box"><div class="stat-value" id="ci-new">—</div><div class="stat-label">Comprimido</div></div>
+        <div class="stat-box"><div class="stat-value" id="ci-red">—</div><div class="stat-label">Redução</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Comprimir PDF -->
+  <section id="compress-pdf" class="section">
+    <div class="section-header">
+      <div class="section-tag">Ferramenta 06</div>
+      <h1 class="section-title">Comprimir PDF</h1>
+      <p class="section-desc">Reduza PDFs pesados reprocessando as imagens embutidas.</p>
+    </div>
+    <div class="card">
+      <div class="drop-zone" id="dz-compress-pdf">
+        <input type="file" accept=".pdf" id="input-compress-pdf" />
+        <p class="drop-label">Arraste o PDF ou clique para selecionar</p>
+        <p class="drop-hint">Apenas arquivos .pdf</p>
+      </div>
+      <div class="file-list" id="list-compress-pdf"></div>
+    </div>
+    <div class="card">
+      <button class="btn btn-primary btn-full" id="btn-compress-pdf">
+        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M160-400v-80h640v80H160Zm0-120v-80h640v80H160ZM440-80v-128l-64 64-56-56 160-160 160 160-56 56-64-62v126h-80Zm40-560L320-800l56-56 64 64v-128h80v128l64-64 56 56-160 160Z"/>
+        </svg>
+        Comprimir PDF</button>
+      <div class="progress-wrap" id="prog-compress-pdf">
+        <div class="progress-label"><span>Reprocessando...</span></div>
+        <div class="progress-bar-bg"><div class="progress-bar"></div></div>
+      </div>
+      <div class="alert" id="alert-compress-pdf"><span class="alert-text"></span></div>
+      <a class="download-btn" id="dl-compress-pdf">⬇ Baixar PDF comprimido</a>
+      <div class="stats-row" id="stats-compress-pdf" style="display:none">
+        <div class="stat-box"><div class="stat-value" id="cp-orig">—</div><div class="stat-label">Original</div></div>
+        <div class="stat-box"><div class="stat-value" id="cp-new">—</div><div class="stat-label">Comprimido</div></div>
+        <div class="stat-box"><div class="stat-value" id="cp-red">—</div><div class="stat-label">Redução</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Documento ↔ PDF -->
+  <section id="convert-document" class="section">
+    <div class="section-header">
+      <div class="section-tag">Ferramenta 07</div>
+      <h1 class="section-title">DOC ↔ PDF</h1>
+      <p class="section-desc">Converta documentos Word para PDF ou transforme PDFs em arquivos DOCX, diretamente no computador.</p>
+    </div>
+    <div class="card">
+      <div class="form-group">
+        <label>Sentido da conversão</label>
+        <div class="conversion-direction" role="group" aria-label="Sentido da conversão">
+          <button class="direction-btn selected" data-direction="doc-to-pdf">DOC/DOCX → PDF</button>
+          <button class="direction-btn" data-direction="pdf-to-doc">PDF → DOCX</button>
+        </div>
+      </div>
+      <div class="drop-zone" id="dz-convert-document">
+        <input type="file" accept=".doc,.docx" id="input-convert-document" />
+        <p class="drop-label">Arraste o documento ou clique para selecionar</p>
+        <p class="drop-hint" id="convert-document-hint">DOC · DOCX</p>
+      </div>
+      <div class="file-list" id="list-convert-document"></div>
+    </div>
+    <div class="card">
+      <button class="btn btn-primary btn-full" id="btn-convert-document">
+        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></svg>
+        Converter documento
+      </button>
+      <div class="progress-wrap" id="prog-convert-document">
+        <div class="progress-label"><span>Convertendo...</span></div>
+        <div class="progress-bar-bg"><div class="progress-bar"></div></div>
+      </div>
+      <div class="alert" id="alert-convert-document"><span class="alert-text"></span></div>
+      <a class="download-btn" id="dl-convert-document">Baixar arquivo convertido</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  FileDrop · Arquivos apagados automaticamente após 5 minutos · 100% local
+</footer>
+
+<script src="js/app.js"></script>
+<script src="js/document-converter.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+Header always set Access-Control-Allow-Origin "*"
+Header always set Access-Control-Allow-Methods "POST, GET, OPTIONS"
+Header always set Access-Control-Allow-Headers "Content-Type, Authorization, X-Requested-With"
+
+# Configurações de tempo e memória para PDFs no celular
+php_value upload_max_filesize 128M
+php_value post_max_size 128M
+php_value max_execution_time 1800
+php_value max_input_time 1800
+php_value memory_limit 512M
+php_value default_socket_timeout 600
+
+# Desativa buffers que podem travar a conexão do celular
+php_flag output_buffering Off
+php_value output_handler none
+php_flag zlib.output_compression Off
+php_flag implicit_flush On
+
+# Força o Apache a aceitar conexões mais lentas sem fechar o socket
+<IfModule mod_reqtimeout.c>
+  RequestReadTimeout header=20-40,MinRate=500 body=20,MinRate=500
+</IfModule>
